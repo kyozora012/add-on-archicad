@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "_catatan": "CONTOH ILUSTRASI, BUKAN HASIL DESAIN. Semua angka hanya untuk menguji format kontrak dan tidak berasal dari perhitungan atau standar.",
+  "generated_at": "2026-11-27T10:00:00+07:00",
+  "generator": {"name": "archi-struktur-contoh", "version": "0.1.0"},
+  "disclaimer": "Hasil program adalah alat bantu. Wajib diverifikasi dan ditandatangani insinyur struktur berlisensi.",
+  "project": {"name": "Contoh portal", "units": {"length": "mm", "force": "N", "stress": "MPa"}},
+  "materials": [
+    {"id": "C-ILUSTRASI", "kind": "concrete", "name": "Beton ilustrasi", "fc_mpa": 25},
+    {"id": "R-ILUSTRASI", "kind": "rebar", "name": "Baja tulangan ilustrasi", "fy_mpa": 420, "fyt_mpa": 280}
+  ],
+  "members": [
+    {
+      "element_guid": "11111111-2222-3333-4444-555555555555",
+      "mark": "B1",
+      "type": "beam",
+      "material_kind": "concrete",
+      "section": {"shape": "rect", "b_mm": 300, "h_mm": 500},
+      "length_mm": 6000,
+      "cover_mm": 40,
+      "concrete_ref": "C-ILUSTRASI",
+      "rebar_ref": "R-ILUSTRASI",
+      "checks": [
+        {"kind": "flexure_neg", "location": "tumpuan_kiri", "demand": 120000000, "capacity": 150000000, "demand_unit": "N·mm", "ratio": 0.8, "status": "lolos_pemeriksaan_program", "code_ref": "CONTOH: pasal lentur"},
+        {"kind": "flexure_pos", "location": "lapangan", "demand": 90000000, "capacity": 100000000, "demand_unit": "N·mm", "ratio": 0.9, "status": "lolos_pemeriksaan_program", "code_ref": "CONTOH: pasal lentur"},
+        {"kind": "shear", "location": "tumpuan_kiri", "demand": 110000, "capacity": 100000, "demand_unit": "N", "ratio": 1.1, "status": "tidak_lolos", "code_ref": "CONTOH: pasal geser"}
+      ],
+      "reinforcement": {
+        "longitudinal": [
+          {"position": "top", "layer": 1, "count": 3, "diameter_mm": 16},
+          {"position": "top", "layer": 1, "count": 2, "diameter_mm": 16, "start_mm": 0, "end_mm": 1500},
+          {"position": "bottom", "layer": 1, "count": 3, "diameter_mm": 16}
+        ],
+        "transverse": [
+          {"name": "tumpuan_kiri", "start_mm": 0, "end_mm": 1000, "diameter_mm": 10, "spacing_mm": 100, "legs": 2, "hook_type": "contoh_kait_a"},
+          {"name": "lapangan", "start_mm": 1000, "end_mm": 5000, "diameter_mm": 10, "spacing_mm": 200, "legs": 2, "hook_type": "contoh_kait_a"},
+          {"name": "tumpuan_kanan", "start_mm": 5000, "end_mm": 6000, "diameter_mm": 10, "spacing_mm": 100, "legs": 2, "hook_type": "contoh_kait_a"}
+        ]
+      },
+      "code_refs": ["CONTOH: pasal lentur", "CONTOH: pasal geser"],
+      "notes": ["Contoh ilustrasi format, bukan hasil desain."]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+# Satuan internal ArchiCAD pada keluaran ArchiStruktur.GetAnalyticalModel.
+#
+# WAJIB DIVERIFIKASI dengan model uji berukuran diketahui (lihat docs/DEVLOG.md, A1),
+# lalu ubah `verified: true` dan isi `verified_by` / `verified_note`.
+# Selama verified: false, bridge menolak mengonversi kecuali --allow-unverified-units.
+#
+# Nilai yang didukung: length: m | cm | mm ; force: N | kN ; angle: rad | deg
+verified: false
+verified_by: ""
+verified_note: ""
+length: m      # kandidat (API ArchiCAD lazim memakai meter) - BELUM diverifikasi
+force: null    # TODO: belum diketahui. Verifikasi dengan beban titik uji, misal 10 kN.
+angle: null    # TODO: belum diketahui. Verifikasi dengan balok diputar, misal 30 derajat.

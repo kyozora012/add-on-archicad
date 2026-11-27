@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "archi-struktur"
+version = "0.1.0"
+description = "Mesin analisa dan detail struktur untuk add-on ArchiCAD (alat bantu; hasil wajib diverifikasi insinyur struktur berlisensi)"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy",
+    "jsonschema>=4.18",
+    "pyyaml",
+]
+
+[project.optional-dependencies]
+analisa = ["PyNiteFEA", "concreteproperties"]
+laporan = ["openpyxl"]
+archicad = ["archicad"]
+dev = ["pytest"]
+semua = ["PyNiteFEA", "concreteproperties", "openpyxl", "archicad", "pytest"]
+
+[tool.setuptools.packages.find]
+include = ["engine*", "bridge*", "contract*"]
+
+[tool.setuptools.package-data]
+contract = ["*.json", "examples/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["archicad: uji yang membutuhkan ArchiCAD berjalan (dilewati bila tidak ada)"]

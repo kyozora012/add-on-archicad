@@ -1,0 +1,35 @@
+# Membuild add-on (.apx) di Windows oleh GitHub. Hasilnya diunduh dari tab Actions > Artifacts.
+# Belum pernah dijalankan: kegagalan build pertama kali itu wajar, kirim lognya utuh.
+name: Build add-on (.apx)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build-analisa:
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        ac_version: ["27", "28", "29", "30"]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ambil alat build Graphisoft (versi yang sama dengan submodule)
+        shell: bash
+        run: |
+          git clone https://github.com/GRAPHISOFT/archicad-addon-cmake-tools.git addon-analisa/Tools
+          git -C addon-analisa/Tools checkout 542e0899f976237a594c7df9caf75041b6063e34
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build ArchiStrukturAnalisa untuk Archicad ${{ matrix.ac_version }}
+        working-directory: addon-analisa
+        run: python Tools/BuildAddOn.py --configFile config.json --acVersion ${{ matrix.ac_version }} --buildConfig Release --package
+      - name: Unggah hasil
+        uses: actions/upload-artifact@v4
+        with:
+          name: ArchiStrukturAnalisa-AC${{ matrix.ac_version }}
+          path: addon-analisa/Build/Package/**/*.apx
+          if-no-files-found: error

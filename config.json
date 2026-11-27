@@ -1,0 +1,13 @@
+{
+    "addOnName": "ArchiStrukturAnalisa",
+    "defaultLanguage": "INT",
+    "languages": [
+        "INT"
+    ],
+    "version": "0.1.0",
+    "copyright": {
+        "name": "archi-struktur",
+        "year": "%Y"
+    },
+    "description": "Membaca Structural Analytical Model untuk mesin analisa archi-struktur (alat bantu, wajib diverifikasi insinyur struktur berlisensi)"
+}

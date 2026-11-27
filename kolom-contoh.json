@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "_catatan": "CONTOH ILUSTRASI, BUKAN HASIL DESAIN. Semua angka hanya untuk menguji format kontrak dan tidak berasal dari perhitungan atau standar.",
+  "generated_at": "2026-11-27T10:00:00+07:00",
+  "generator": {"name": "archi-struktur-contoh", "version": "0.1.0"},
+  "disclaimer": "Hasil program adalah alat bantu. Wajib diverifikasi dan ditandatangani insinyur struktur berlisensi.",
+  "project": {"name": "Contoh portal", "units": {"length": "mm", "force": "N", "stress": "MPa"}},
+  "materials": [
+    {"id": "C-ILUSTRASI", "kind": "concrete", "name": "Beton ilustrasi", "fc_mpa": 30},
+    {"id": "R-ILUSTRASI", "kind": "rebar", "name": "Baja tulangan ilustrasi", "fy_mpa": 420, "fyt_mpa": 280}
+  ],
+  "members": [
+    {
+      "element_guid": "AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE",
+      "analytical_member_id": "contoh-am-2",
+      "mark": "K1",
+      "type": "column",
+      "material_kind": "concrete",
+      "section": {"shape": "rect", "b_mm": 400, "h_mm": 400},
+      "length_mm": 3500,
+      "cover_mm": 40,
+      "concrete_ref": "C-ILUSTRASI",
+      "rebar_ref": "R-ILUSTRASI",
+      "checks": [
+        {"kind": "axial_flexure", "location": "ujung_bawah", "ratio": 0.75, "status": "lolos_pemeriksaan_program", "code_ref": "CONTOH: pasal aksial-lentur"},
+        {"kind": "shear", "location": "ujung_bawah", "ratio": 0.4, "status": "lolos_pemeriksaan_program", "code_ref": "CONTOH: pasal geser"},
+        {"kind": "slenderness", "ratio": 0, "status": "tidak_diperiksa"}
+      ],
+      "reinforcement": {
+        "longitudinal": [
+          {"position": "corner", "count": 4, "diameter_mm": 19},
+          {"position": "face_b", "count": 2, "diameter_mm": 19},
+          {"position": "face_h", "count": 2, "diameter_mm": 19}
+        ],
+        "transverse": [
+          {"name": "ujung_bawah", "start_mm": 0, "end_mm": 600, "diameter_mm": 10, "spacing_mm": 100, "legs": 3, "legs_other_dir": 3, "hook_type": "contoh_kait_b"},
+          {"name": "tengah", "start_mm": 600, "end_mm": 2900, "diameter_mm": 10, "spacing_mm": 150, "legs": 3, "legs_other_dir": 3, "hook_type": "contoh_kait_b"},
+          {"name": "ujung_atas", "start_mm": 2900, "end_mm": 3500, "diameter_mm": 10, "spacing_mm": 100, "legs": 3, "legs_other_dir": 3, "hook_type": "contoh_kait_b"}
+        ]
+      },
+      "code_refs": ["CONTOH: pasal aksial-lentur", "CONTOH: pasal geser"],
+      "notes": ["Contoh ilustrasi format, bukan hasil desain."]
+    }
+  ]
+}

@@ -1,0 +1,214 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://archi-struktur.local/contract/design_result.schema.json",
+  "title": "Kontrak hasil desain (design_result) v1.0",
+  "description": "Kontrak antara add-on Analisa dan add-on Detail. Satuan wajib mm, N, MPa. Skema ini sengaja TIDAK memuat angka dari standar (SNI); batas yang ada hanya syarat fisik (misal dimensi > 0).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "generated_at", "generator", "disclaimer", "project", "materials", "members"],
+  "properties": {
+    "schema_version": {
+      "description": "Versi kontrak. Pembaca wajib menolak versi yang tidak dikenal.",
+      "const": "1.0"
+    },
+    "generated_at": {"type": "string", "format": "date-time"},
+    "generator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version"],
+      "properties": {
+        "name": {"type": "string", "minLength": 1},
+        "version": {"type": "string", "minLength": 1}
+      }
+    },
+    "disclaimer": {
+      "description": "Catatan wajib: hasil adalah alat bantu dan wajib diverifikasi serta ditandatangani insinyur struktur berlisensi.",
+      "type": "string",
+      "minLength": 20
+    },
+    "_catatan": {
+      "description": "Catatan bebas, misalnya penanda bahwa file adalah contoh ilustrasi.",
+      "type": "string"
+    },
+    "project": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "units"],
+      "properties": {
+        "name": {"type": "string", "minLength": 1},
+        "units": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["length", "force", "stress"],
+          "properties": {
+            "length": {"const": "mm"},
+            "force": {"const": "N"},
+            "stress": {"const": "MPa"}
+          }
+        }
+      }
+    },
+    "materials": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "oneOf": [
+          {"$ref": "#/$defs/material_concrete"},
+          {"$ref": "#/$defs/material_rebar"}
+        ]
+      }
+    },
+    "members": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "description": "Satu cabang per material_kind. Bahan baru (steel, timber) ditambah sebagai cabang baru di versi berikutnya.",
+        "oneOf": [
+          {"$ref": "#/$defs/member_concrete"}
+        ]
+      }
+    }
+  },
+
+  "$defs": {
+    "positive_mm": {"type": "number", "exclusiveMinimum": 0},
+    "nonneg_mm": {"type": "number", "minimum": 0},
+    "guid": {
+      "type": "string",
+      "pattern": "^[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}$"
+    },
+    "code_ref": {
+      "description": "Rujukan pasal, misal 'SNI 2847:2019 Ps. 22.2'. Bentuk bebas, isi berasal dari docs/sni/.",
+      "type": "string",
+      "minLength": 1
+    },
+
+    "material_concrete": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "fc_mpa"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "kind": {"const": "concrete"},
+        "name": {"type": "string"},
+        "fc_mpa": {"type": "number", "exclusiveMinimum": 0}
+      }
+    },
+    "material_rebar": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "fy_mpa", "fyt_mpa"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "kind": {"const": "rebar"},
+        "name": {"type": "string"},
+        "fy_mpa": {"description": "Kuat leleh tulangan memanjang.", "type": "number", "exclusiveMinimum": 0},
+        "fyt_mpa": {"description": "Kuat leleh tulangan transversal (sengkang).", "type": "number", "exclusiveMinimum": 0}
+      }
+    },
+
+    "section_rect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["shape", "b_mm", "h_mm"],
+      "properties": {
+        "shape": {"const": "rect"},
+        "b_mm": {"$ref": "#/$defs/positive_mm"},
+        "h_mm": {"$ref": "#/$defs/positive_mm"}
+      }
+    },
+
+    "check": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "ratio", "status"],
+      "properties": {
+        "kind": {
+          "description": "Jenis pemeriksaan, misal flexure_pos, flexure_neg, shear, axial_flexure, torsion, deflection. Bebas agar bahan lain bisa menambah jenis.",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "location": {"description": "Lokasi pemeriksaan, misal 'tumpuan_kiri', 'lapangan'.", "type": "string"},
+        "demand": {"type": "number"},
+        "capacity": {"type": "number"},
+        "demand_unit": {"enum": ["N", "N·mm", "MPa", "mm"]},
+        "ratio": {"description": "Rasio kapasitas = demand / capacity tereduksi.", "type": "number", "minimum": 0},
+        "status": {"$ref": "#/$defs/status"},
+        "code_ref": {"$ref": "#/$defs/code_ref"}
+      }
+    },
+    "status": {
+      "description": "Istilah dibatasi: tidak boleh menyatakan 'aman' atau 'memenuhi syarat'.",
+      "enum": ["lolos_pemeriksaan_program", "tidak_lolos", "tidak_diperiksa"]
+    },
+
+    "longitudinal_bar": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["position", "count", "diameter_mm"],
+      "properties": {
+        "position": {
+          "description": "Balok: top, bottom, side. Kolom: perimeter, corner, face_b, face_h.",
+          "enum": ["top", "bottom", "side", "perimeter", "corner", "face_b", "face_h"]
+        },
+        "layer": {"description": "Lapis ke-n dari muka terluar, mulai 1.", "type": "integer", "minimum": 1},
+        "count": {"type": "integer", "minimum": 1},
+        "diameter_mm": {"$ref": "#/$defs/positive_mm"},
+        "start_mm": {"description": "Awal batang dari ujung awal anggota. Kosong = sepanjang anggota.", "$ref": "#/$defs/nonneg_mm"},
+        "end_mm": {"$ref": "#/$defs/nonneg_mm"},
+        "material_ref": {"type": "string"}
+      }
+    },
+    "transverse_zone": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["start_mm", "end_mm", "diameter_mm", "spacing_mm", "legs", "hook_type"],
+      "properties": {
+        "name": {"description": "Misal 'tumpuan_kiri', 'lapangan'.", "type": "string"},
+        "start_mm": {"description": "Diukur dari ujung awal anggota.", "$ref": "#/$defs/nonneg_mm"},
+        "end_mm": {"$ref": "#/$defs/positive_mm"},
+        "diameter_mm": {"$ref": "#/$defs/positive_mm"},
+        "spacing_mm": {"$ref": "#/$defs/positive_mm"},
+        "legs": {"description": "Jumlah kaki sengkang pada arah geser yang ditinjau.", "type": "integer", "minimum": 2},
+        "legs_other_dir": {"description": "Untuk kolom: jumlah kaki pada arah tegak lurus.", "type": "integer", "minimum": 2},
+        "hook_type": {
+          "description": "Kode jenis kait. Bentuk dan sudutnya ditentukan modul detail dari docs/sni/, bukan dari skema.",
+          "type": "string",
+          "pattern": "^[a-z0-9_]+$"
+        },
+        "material_ref": {"type": "string"}
+      }
+    },
+
+    "member_concrete": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["element_guid", "mark", "type", "material_kind", "section", "length_mm", "cover_mm",
+                   "concrete_ref", "rebar_ref", "checks", "reinforcement", "code_refs"],
+      "properties": {
+        "element_guid": {"description": "GUID elemen fisik ArchiCAD.", "$ref": "#/$defs/guid"},
+        "analytical_member_id": {"description": "Id anggota analitik ArchiCAD (bila ada).", "type": "string"},
+        "mark": {"description": "Tanda elemen, misal B1, K1.", "type": "string", "minLength": 1},
+        "type": {"enum": ["beam", "column"]},
+        "material_kind": {"const": "concrete"},
+        "section": {"oneOf": [{"$ref": "#/$defs/section_rect"}]},
+        "length_mm": {"$ref": "#/$defs/positive_mm"},
+        "cover_mm": {"description": "Selimut bersih ke muka sengkang.", "$ref": "#/$defs/positive_mm"},
+        "concrete_ref": {"description": "id di materials dengan kind=concrete.", "type": "string"},
+        "rebar_ref": {"description": "id di materials dengan kind=rebar.", "type": "string"},
+        "checks": {"type": "array", "items": {"$ref": "#/$defs/check"}},
+        "reinforcement": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["longitudinal", "transverse"],
+          "properties": {
+            "longitudinal": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/longitudinal_bar"}},
+            "transverse": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/transverse_zone"}}
+          }
+        },
+        "code_refs": {"type": "array", "items": {"$ref": "#/$defs/code_ref"}},
+        "notes": {"type": "array", "items": {"type": "string"}}
+      }
+    }
+  }
+}

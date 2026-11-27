@@ -1,0 +1,6 @@
+#include "ResourceIds.hpp"
+
+'STR#' ID_ADDON_INFO "Add-on Name and Description" {
+/* [  1] */		"ArchiStruktur Analisa"
+/* [  2] */		"Perintah JSON: ArchiStruktur.Ping, ArchiStruktur.GetAnalyticalModel. Hanya membaca model."
+}

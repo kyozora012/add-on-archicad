@@ -1,0 +1,405 @@
+{
+  "_catatan": "DATA SINTETIS untuk uji tanpa ArchiCAD. BUKAN hasil ekspor ArchiCAD dan BUKAN hasil desain. Bentuk mengikuti keluaran ArchiStruktur.GetAnalyticalModel formatVersion 1. Angka beban dan faktor kombinasi hanya ilustrasi (bukan faktor SNI). Ganti/lengkapi dengan tests/data/portal_raw.json hasil ekspor nyata.",
+  "format": "archi-struktur/analytical-raw",
+  "formatVersion": 1,
+  "addOnName": "ArchiStrukturAnalisa",
+  "addOnVersion": "0.1.0",
+  "archicad": {
+    "mainVersion": 29,
+    "releaseVersion": 0,
+    "buildNumber": 3100,
+    "language": "INT"
+  },
+  "projectName": "Portal sintetis",
+  "analyticalModelGuid": "A0000000-0000-0000-0000-000000000001",
+  "units": {
+    "note": "sintetis: panjang m, gaya N, sudut rad"
+  },
+  "nodes": [
+    {
+      "nodeId": 1,
+      "coord": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "nodeId": 2,
+      "coord": {
+        "x": 0,
+        "y": 0,
+        "z": 3.5
+      }
+    },
+    {
+      "nodeId": 3,
+      "coord": {
+        "x": 6,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "nodeId": 4,
+      "coord": {
+        "x": 6,
+        "y": 0,
+        "z": 3.5
+      }
+    }
+  ],
+  "members": [
+    {
+      "elemGuid": "C0000001-0000-0000-0000-000000000001",
+      "memberType": "Column",
+      "curveType": "Line",
+      "begNodeId": 1,
+      "endNodeId": 2,
+      "internalNodeIds": [],
+      "midCoordCount": 0,
+      "crossSection": {
+        "type": "Rectangle",
+        "width": 0.4,
+        "height": 0.4,
+        "veneerThickness": 0.0,
+        "profileAttrIndex": "0",
+        "materials": [
+          {
+            "attrIndex": "12",
+            "name": "Beton ilustrasi"
+          }
+        ]
+      },
+      "varyingSegmentCount": 1,
+      "rotationAngle": 0.0,
+      "ey": 0.0,
+      "ez": 0.0,
+      "eyVector": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "ezVector": {
+        "x": 0,
+        "y": 0,
+        "z": 1
+      },
+      "femType": "Standard"
+    },
+    {
+      "elemGuid": "C0000001-0000-0000-0000-000000000002",
+      "memberType": "Column",
+      "curveType": "Line",
+      "begNodeId": 3,
+      "endNodeId": 4,
+      "internalNodeIds": [],
+      "midCoordCount": 0,
+      "crossSection": {
+        "type": "Rectangle",
+        "width": 0.4,
+        "height": 0.4,
+        "veneerThickness": 0.0,
+        "profileAttrIndex": "0",
+        "materials": [
+          {
+            "attrIndex": "12",
+            "name": "Beton ilustrasi"
+          }
+        ]
+      },
+      "varyingSegmentCount": 1,
+      "rotationAngle": 0.0,
+      "ey": 0.0,
+      "ez": 0.0,
+      "eyVector": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "ezVector": {
+        "x": 0,
+        "y": 0,
+        "z": 1
+      },
+      "femType": "Standard"
+    },
+    {
+      "elemGuid": "B0000001-0000-0000-0000-000000000001",
+      "memberType": "Beam",
+      "curveType": "Line",
+      "begNodeId": 2,
+      "endNodeId": 4,
+      "internalNodeIds": [],
+      "midCoordCount": 0,
+      "crossSection": {
+        "type": "Rectangle",
+        "width": 0.3,
+        "height": 0.5,
+        "veneerThickness": 0.0,
+        "profileAttrIndex": "0",
+        "materials": [
+          {
+            "attrIndex": "12",
+            "name": "Beton ilustrasi"
+          }
+        ]
+      },
+      "varyingSegmentCount": 1,
+      "rotationAngle": 0.0,
+      "ey": 0.0,
+      "ez": 0.0,
+      "eyVector": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "ezVector": {
+        "x": 0,
+        "y": 0,
+        "z": 1
+      },
+      "femType": "Standard"
+    }
+  ],
+  "releases": [
+    {
+      "memberElemGuid": "B0000001-0000-0000-0000-000000000001",
+      "partRef": {
+        "memberElemGuid": "B0000001-0000-0000-0000-000000000001",
+        "partRefType": "EndVertex",
+        "contourIdx": 0,
+        "edgeOrVertexIdx": 0
+      },
+      "ux": "Rigid",
+      "stiffnessX": 0,
+      "uy": "Rigid",
+      "stiffnessY": 0,
+      "uz": "Rigid",
+      "stiffnessZ": 0,
+      "fix": "Rigid",
+      "stiffnessFix": 0,
+      "fiy": "Free",
+      "stiffnessFiy": 0,
+      "fiz": "Rigid",
+      "stiffnessFiz": 0
+    }
+  ],
+  "supports": [
+    {
+      "elemGuid": "5A000000-0000-0000-0000-000000000001",
+      "supportType": "Point",
+      "coordinateSystem": "Global",
+      "values": {
+        "xType": "Rigid",
+        "xValue": 0.0,
+        "yType": "Rigid",
+        "yValue": 0.0,
+        "zType": "Rigid",
+        "zValue": 0.0,
+        "rxType": "Rigid",
+        "rxValue": 0.0,
+        "ryType": "Rigid",
+        "ryValue": 0.0,
+        "rzType": "Rigid",
+        "rzValue": 0.0
+      },
+      "partRef": {
+        "memberElemGuid": "C0000001-0000-0000-0000-000000000001",
+        "partRefType": "BegVertex",
+        "contourIdx": 0,
+        "edgeOrVertexIdx": 0
+      },
+      "coordinates": [
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      ]
+    },
+    {
+      "elemGuid": "5A000000-0000-0000-0000-000000000002",
+      "supportType": "Point",
+      "coordinateSystem": "Global",
+      "values": {
+        "xType": "Rigid",
+        "xValue": 0.0,
+        "yType": "Rigid",
+        "yValue": 0.0,
+        "zType": "Rigid",
+        "zValue": 0.0,
+        "rxType": "Rigid",
+        "rxValue": 0.0,
+        "ryType": "Rigid",
+        "ryValue": 0.0,
+        "rzType": "Rigid",
+        "rzValue": 0.0
+      },
+      "partRef": {
+        "memberElemGuid": "C0000001-0000-0000-0000-000000000002",
+        "partRefType": "BegVertex",
+        "contourIdx": 0,
+        "edgeOrVertexIdx": 0
+      },
+      "coordinates": [
+        {
+          "x": 6,
+          "y": 0,
+          "z": 0
+        }
+      ]
+    }
+  ],
+  "pointLoads": [
+    {
+      "elemGuid": "P0000000-0000-0000-0000-000000000001",
+      "loadCaseGuid": "1C000000-0000-0000-0000-00000000000E",
+      "forceType": "Force",
+      "coordinateSystem": "Global",
+      "value": {
+        "x": 0,
+        "y": 0,
+        "z": -20000
+      },
+      "partRef": {
+        "memberElemGuid": "B0000001-0000-0000-0000-000000000001",
+        "partRefType": "CustomVertex",
+        "contourIdx": 0,
+        "edgeOrVertexIdx": 0,
+        "customVertex": {
+          "x": 3,
+          "y": 0,
+          "z": 3.5
+        }
+      },
+      "coordinate": {
+        "x": 3,
+        "y": 0,
+        "z": 3.5
+      }
+    },
+    {
+      "elemGuid": "P0000000-0000-0000-0000-000000000002",
+      "loadCaseGuid": "1C000000-0000-0000-0000-00000000000E",
+      "forceType": "Force",
+      "coordinateSystem": "Global",
+      "value": {
+        "x": 5000,
+        "y": 0,
+        "z": 0
+      },
+      "partRef": {
+        "memberElemGuid": "C0000001-0000-0000-0000-000000000001",
+        "partRefType": "EndVertex",
+        "contourIdx": 0,
+        "edgeOrVertexIdx": 0
+      },
+      "coordinate": {
+        "x": 0,
+        "y": 0,
+        "z": 3.5
+      }
+    }
+  ],
+  "edgeLoads": [
+    {
+      "elemGuid": "E0000000-0000-0000-0000-000000000001",
+      "loadCaseGuid": "1C000000-0000-0000-0000-00000000000D",
+      "forceType": "Force",
+      "distribution": "Uniform",
+      "coordinateSystem": "Global",
+      "startValue": {
+        "x": 0,
+        "y": 0,
+        "z": -15000
+      },
+      "endValue": {
+        "x": 0,
+        "y": 0,
+        "z": -15000
+      },
+      "partRef": {
+        "memberElemGuid": "B0000001-0000-0000-0000-000000000001",
+        "partRefType": "Edge",
+        "contourIdx": 0,
+        "edgeOrVertexIdx": 0
+      }
+    },
+    {
+      "elemGuid": "E0000000-0000-0000-0000-000000000002",
+      "loadCaseGuid": "1C000000-0000-0000-0000-00000000000E",
+      "forceType": "Force",
+      "distribution": "Trapezoid",
+      "coordinateSystem": "Global",
+      "startValue": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "endValue": {
+        "x": 0,
+        "y": 0,
+        "z": -8000
+      },
+      "partRef": {
+        "memberElemGuid": "B0000001-0000-0000-0000-000000000001",
+        "partRefType": "RatioEdge",
+        "contourIdx": 0,
+        "edgeOrVertexIdx": 0,
+        "ratioStart": 0.25,
+        "ratioEnd": 0.75
+      }
+    }
+  ],
+  "loadGroups": [
+    {
+      "guid": "96000000-0000-0000-0000-000000000001",
+      "name": "Grup ilustrasi",
+      "groupType": "Permanent"
+    }
+  ],
+  "loadCases": [
+    {
+      "guid": "1C000000-0000-0000-0000-00000000000D",
+      "name": "Mati (ilustrasi)",
+      "description": "",
+      "actionType": "Permanent",
+      "loadType": "Static",
+      "loadGroupGuid": "96000000-0000-0000-0000-000000000001"
+    },
+    {
+      "guid": "1C000000-0000-0000-0000-00000000000E",
+      "name": "Hidup (ilustrasi)",
+      "description": "",
+      "actionType": "Variable",
+      "loadType": "Static",
+      "loadGroupGuid": "96000000-0000-0000-0000-000000000001"
+    }
+  ],
+  "loadCombinations": [
+    {
+      "guid": "CB000000-0000-0000-0000-000000000001",
+      "name": "Kombinasi ilustrasi",
+      "description": "faktor ilustrasi, bukan SNI",
+      "category": "ULS",
+      "loadFactors": [
+        {
+          "loadCaseGuid": "1C000000-0000-0000-0000-00000000000D",
+          "factor": 1.0,
+          "multiplier": 1.0
+        },
+        {
+          "loadCaseGuid": "1C000000-0000-0000-0000-00000000000E",
+          "multiplier": 1.0
+        }
+      ]
+    }
+  ],
+  "skipped": {
+    "surfaceMembers": 1,
+    "surfaceLoads": 0,
+    "links": 0
+  },
+  "warnings": []
+}
